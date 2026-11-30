@@ -6,6 +6,8 @@ Use this reference when the product is a high-density professional workstation: 
 
 The official site checked on 2026-10-30 advertises 77 React components, 107 icons, and six application templates. Counts can differ by platform or catalog revision, so inspect the current target-platform registry before selecting a package. The React guide currently requires React 19, TypeScript, Tailwind CSS 4, and shadcn. SwiftUI is provided as a local source kit. The GPUI guide currently targets GPUI 0.2.2 and Rust 1.92. Recheck the live guide when implementing.
 
+Treat the ProUI GPUI port as provisional until you package it for the intended OS, run that package, and exercise the workstation controls your project needs.
+
 | Template | Demonstrated workspace |
 | --- | --- |
 | Forma | Image editing |
