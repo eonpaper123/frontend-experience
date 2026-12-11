@@ -294,10 +294,24 @@ Keep the visual animation separate from status semantics. Mark a decorative SVG 
 
 For geometric SVG construction such as phased wedges, projected rings, or seamless periodic paths, read the loading-indicator section in [references/technology-selection.md](references/technology-selection.md). Copy only the chosen asset, preserve its license/provenance where the project records third-party material, and inspect the real light, dark, normal-motion, and reduced-motion result. Zero JavaScript does not by itself prove low rendering cost when many instances, filters, masks, or dense geometry are present.
 
+## Write and review interface copy
+
+Use this route for labels, instructions, empty or error states, and other product microcopy. Establish the audience, task, and existing voice. Decide what information belongs on each screen. Then write and review the copy in context. Prefer a clear control or label when it can communicate the action without an explanatory sentence. Check that the wording describes the real state and next action, and preserve the product's established voice.
+
+## Map an existing frontend for a design handoff
+
+Use this route when the requested output is a traceable interaction-design artifact derived from an existing frontend or HTML demo. Inspect the implemented pages, states, components, and user paths, then produce an HTML page map by default. Connect each mapped screen and transition to its source route, component, or observed state so the recipient can trace it back. Use Figma when explicitly requested. Do not treat a handoff artifact as shipped application behavior.
+
+## Make unresolved design intent inspectable
+
+When a UI runs but its motion, material, or feel remains wrong, or repeated prompts stop improving it, choose a representation that exposes the actual gap before adding more prompt text. A three-frame sketch shows trigger, intermediate state, and takeover. A structure or height map clarifies spatial or material relationships. A live parameter panel exposes timing and feel. Compare the resulting implementation with the selected input on the actual target surface.
+
 ## Verify the delivered experience
 
 Verification follows the changed surface, not a universal checklist of platforms:
 
+- For a production-readiness review, inspect the requested pages and connect each finding to concrete evidence, a scoped correction, and observable acceptance. Report device and network evidence separately. A local review does not establish behavior on untested devices or networks.
+- For a use-case walkthrough, exercise normal, boundary, error, and state-transition paths that the product can produce. Return reproducible defects with the starting state, actions, expected result, observed result, and supporting evidence. Rerun affected paths after an authorized fix.
 - Inspect real rendering at relevant web viewports or native/device/simulator targets. Exercise the primary interaction and changed states, including repeated input where motion can be interrupted.
 - For continuity-driven motion, verify the source and destination geometry, forward and reverse paths, threshold/velocity outcomes, mid-gesture reversal, cancellation, rapid repetition, and mode exit. Reject layout jumps, stretched text, double-rendered layouts, ambiguous filtering phases, and controls that move unexpectedly.
 - For OTP or segmented inputs, verify digit-by-digit entry, full-code paste, operating-system autofill where available, replacement, Backspace, arrow keys, incomplete and complete Enter submission, rapid correction during motion, pending, authoritative success/error, resend, and reduced motion. Confirm that visual order never changes DOM, focus, or announced status order.
