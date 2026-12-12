@@ -91,6 +91,51 @@ Each recipe follows **action → immediate feedback → authoritative result**:
 4. Text, values, selected count, expanded state, and current step agree with data. Focus and reading order remain correct; color or motion is never the only result signal, and compact layouts keep overlays and action bars clear of necessary content.
 5. Forward, reverse, interruption, and terminal states are defined before polishing motion. Reduced motion preserves the same information and controls through a direct or simpler state change, never a half-flipped card, vanished answer, or false completion marker.
 
+<a id="page-transition-three-keywords"></a>
+## Three-keyword page transitions
+
+Use shared-element continuity, stagger, and number animation for a clicked or tapped data card becoming that same object's detail card. Reuse [stateful motion](../SKILL.md#preserve-continuity-in-stateful-motion) and [FLIP/page-transition mechanics](../SKILL.md#advanced-interaction-techniques).
+
+### Focus, reveal, then support
+
+1. **Shared element:** pair the source and destination by stable object identity. Let surrounding content recede while the selected shell moves and grows into the detail card. Measure both geometries and define the return path. Animate text, numbers, and charts separately so resizing the shell does not stretch them. An unrelated page fade and slide does not establish shared identity.
+2. **Stagger:** near the end of the shell change, reveal the metric and draw an existing line chart along its data axis together. Bring existing secondary cards in afterward. Do not serialize all three into long blocking phases, add content just to animate it, or delay real data and input. A demonstrated `60 ms` secondary-card offset and a `40–80 ms` engineering tuning range are examples, not measured guarantees or universal defaults. Adjust for item count, total wait, and the target device.
+3. **Numbers:** distinguish a count-up entrance from a business-value update or rolling glyphs. A visual count does not establish a real prior value or a zero starting point. Interpolate a real previous value only when the metric, units, and statistical basis are comparable. The real new value may be lower. Without a comparable previous value, show the authoritative final value, optionally with a glyph entrance. Animation never owns data. On interruption, settle to the latest committed value rather than queueing stale results.
+
+### Platform, navigation, and accessibility
+
+- **Choose the web transition mode explicitly.** A same-document route can wrap its DOM update in `document.startViewTransition()` and pair corresponding elements with `view-transition-name` values that are unique within each state. The router still owns the committed destination and data readiness. Cross-document navigation instead requires same-origin pages that both opt in with `@view-transition { navigation: auto; }`. Calling the method in the old document does not itself provide that route. An alternative is a manual layout animation owned by one persistent document or transition layer. Ordinary CSS transitions cannot retain identity across destroyed page DOM. Check the selected mode on the actual browser or WebView. Support for one mode does not prove support for the other. See Chrome's [same-document](https://developer.chrome.com/docs/web-platform/view-transitions/same-document) and [cross-document](https://developer.chrome.com/docs/web-platform/view-transitions/cross-document) guidance, checked for the source reference on 2026-12-11. This publication does not add a fresh compatibility or runtime test.
+- **Keep navigation authoritative.** Preserve real links, routing, history, and data readiness. Entry, back, cancellation, and rapid new navigation must leave focus, scroll position, and usable content at the committed destination. Remove obsolete transition layers and avoid duplicate cards, stale content, or focus on a removed node. Animation completion proves neither successful navigation nor loaded data.
+- **Design reduced motion and one readable value.** Under the target platform's reduced-motion preference, remove large card travel and stretching, line-drawing playback, and stagger waits. Show the destination layout, real chart, and final number while preserving selection, focus, and feedback. Keep frame-by-frame decorative numbers out of assistive-technology announcements and expose one authoritative final value. If the product needs an announcement, announce the committed result once. Do not expose old, cloned, and intermediate values together.
+
+### Copyable brief
+
+```text
+For <existing data card -> its detail page>, preserve the current stack,
+components, data contract, and navigation. Map the clicked card to the same
+object in the destination. Recede surrounding content, move and resize the
+shell into the detail card, and keep its text and numbers undistorted.
+
+Near the end of that change, reveal the metric and existing line chart together,
+then stagger existing secondary cards. Treat 60 ms and a 40–80 ms tuning range as
+optional examples, and do not delay data, controls, or navigation for animation.
+Use comparable real old/new values for interpolation; otherwise show the real
+final value with an optional glyph entrance. Never invent a zero start or let
+animation become business state.
+
+Before implementation, identify the same-document, cross-document, or persistent
+manual transition route and its target support. Define back, cancellation,
+rapid re-navigation, focus, scroll, and obsolete-layer cleanup. Reduced motion
+shows the destination and final values directly. Assistive technology reads one
+authoritative value. Verify the behavior on <target sizes and input modes>.
+```
+
+### Acceptance and source boundary
+
+Exercise different cards, entry and back, interrupted and rapid navigation, and the target desktop/touch sizes. Confirm the correct detail object, one corresponding main card, undistorted text, responsive controls, and matching units, precision, and final values. Verify focus, scroll restoration, reduced motion, and a single accessible final value.
+
+The three terms and sequence were inspired by [Wu Zhexuan Chris's public demonstration](https://www.xiaohongshu.com/discovery/item/6b1b805200000000040274fe). This independently written recipe includes no source media, frames, component code, or assets. It is an implementation brief and future acceptance path, not a ready-made component, a claim about the source library, or a demonstrated product implementation.
+
 <a id="drag-reorder-feel"></a>
 ## Drag reorder feel
 

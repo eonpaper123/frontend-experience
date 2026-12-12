@@ -192,6 +192,8 @@ For completion bursts, linked page feedback, stacked-card fans, snap-and-draw se
 - **Interruptible long press:** use the target platform's recognizer or roughly 400 ms as an initial product-UI threshold, then verify accidental activation and responsiveness on the target device. After lift, maintain explicit return, commit, and cancel outcomes; allow direction changes before release, show the active destination, resolve gesture conflicts, and provide an accessible non-gesture path for the same action.
 - **Mode transitions are coordinated:** entering multi-select or another page mode updates the whole relevant surface from one state source: item affordances, spacing, selection count, navigation/title, and action bar. Exit restores the previous mode coherently. A local checkbox appearing without the surrounding mode change is incomplete.
 
+For shared-element page transitions, spatial continuity, stagger, count-up, or rolling-number requests, read the [three-keyword page-transition recipe](references/interaction-feedback-patterns.md#page-transition-three-keywords). It composes a clicked-card-to-detail sequence with the existing identity and FLIP rules, a reusable brief, and web, navigation, data, and accessibility boundaries. It is not a ready-made component or a requirement to animate every navigation.
+
 For reduced motion, preserve state causality and final geometry with a shorter, simpler transition or direct state change; do not remove feedback about pending, success, selection, commit, or cancel.
 
 <a id="advanced-interaction-techniques"></a>

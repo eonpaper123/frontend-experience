@@ -29,7 +29,7 @@ The skill does not impose a house aesthetic, framework, component library, or an
 - [`references/ely-gpui-components.md`](references/ely-gpui-components.md): an optional Rust/GPUI component reference with platform and license boundaries.
 - [`references/icon-selection.md`](references/icon-selection.md): platform, project, library, and custom-icon selection with Morphicons integration boundaries.
 - [`references/impeccable-design-language.md`](references/impeccable-design-language.md): optional design-review and deterministic UI checks for existing web products.
-- [`references/interaction-feedback-patterns.md`](references/interaction-feedback-patterns.md): game-impact, button-state, task-workspace, and eight component-interaction recipes that preserve authoritative UI and data state.
+- [`references/interaction-feedback-patterns.md`](references/interaction-feedback-patterns.md): game-impact, button-state, task-workspace, eight component-interaction recipes, and [shared-element page transitions](references/interaction-feedback-patterns.md#page-transition-three-keywords) that preserve authoritative UI and data state.
 - [`references/islandcn-activity-stack.md`](references/islandcn-activity-stack.md): persistent activity state, concurrency, interruptible spring motion, accessibility, and truthful operation ownership.
 - [`references/profile-card-layouts.md`](references/profile-card-layouts.md): twelve content-led profile composition patterns.
 - [`references/pixel-game-fx.md`](references/pixel-game-fx.md): optional procedural pixel-art effects for games, with export and license checks.
