@@ -152,7 +152,7 @@ offset(n) = base * 0.7^n
 delay(n)  = 24 ms * n
 ```
 
-Apply opposite offset signs on the two sides of the slot. A dense row might begin with an `8px` base and a larger card with `10px`; both are tuning candidates. Limit the effect to an explicit finite neighborhood and leave all more distant items at zero instead of clamping every remote item to a residual `4px`. Give transforms, opacity, and insertion-line position one owner each so the drag library and feedback layer do not fight.
+Apply opposite offset signs on the two sides of the slot. A dense row might begin with an `8px` base and a larger card with `10px`; both are tuning candidates. Limit the effect to an explicit finite neighborhood and leave all more distant items at zero instead of clamping every remote item's distance index `n` to `4`. Give transforms, opacity, and insertion-line position one owner each so the drag library and feedback layer do not fight.
 
 Measure untransformed slots and account for the actual scroll container, page offsets, and retained pickup offset. Clearing CSS variables only removes inputs; it does not prove a transition has finished. Cancellation, `Escape`, lost pointer capture, an invalid drop, or a gesture handed to scrolling must restore visual and logical order. Only a valid drop commits the new order.
 
