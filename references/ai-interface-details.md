@@ -22,6 +22,56 @@ Reuse the project's spacing tokens. Keep optical adjustments inside their compon
 
 **Acceptance:** apply the blur-assisted check until text detail is subdued but message groups remain visible, then identify the start and end of every turn and the owner of each attachment and action. If adjacent turns still merge, revisit ownership, `g_in` versus `g_between`, and the alignment line; first confirm that the preview is not over-blurred, and do not treat spacing as the only possible cause or increase gaps without limit. Remove the blur and verify reading order, wrapping, alignment, target size, and focus at normal size, narrow width, and increased text size. Activate copy and feedback once and confirm each affects the intended message. This visual check does not replace contrast, accessibility, or actual interaction acceptance.
 
+<a id="streaming-text-reveal"></a>
+## Streaming text: pace, granularity, and reveal
+
+Use this route for streamed answers, writing, search summaries, user-facing step or tool status, and code blocks. Identify the affected surface and its actual readability problem first. For prewritten titles or typewriter copy, use [text motion vocabulary](text-motion-vocabulary.md); preserve the reading-intent and message-ownership rules above.
+
+### Keep reception, display, and completion separate
+
+- Buffer received text and adjust display pace gradually to the queue size instead of painting every transport token immediately. A display lag near `0.4 s` is one adjustable starting experiment, not a fixed first-character wait, a network target, or a measured optimum. Fast input must not build an unbounded visual backlog, and slow input must not wait merely to satisfy that example.
+- Choose granularity from language, content, and throughput. A slow reveal can use whole grapheme clusters; faster input may advance by words or sentences. Preserve Chinese text, emoji, and combining sequences. Transport chunks and model tokens are not visual word boundaries. Code and structured data must retain newlines, indentation, and parser or renderer boundaries; do not split code, JSON, or tables at sentence punctuation or rebuild an entire code block per character.
+- On real completion, promptly show the remaining received text. Stop the old display queue when a response is stopped, fails, or is replaced. Retain the text actually received and the truthful outcome; do not invent an ending or leave an animation implying that generation continues. Selection, copying, links, and code use the real text, while readers browsing history retain their position.
+
+### Select one suitable reveal
+
+These labels describe optional visual directions, not installed components or verified reproductions. Adapt one to the existing design rather than layering all five on one answer.
+
+| Direction | Scoped use |
+| --- | --- |
+| Soft edge | A soft colored leading edge can identify newly arriving text; use project tokens and leave completed text clear. |
+| Decode | Brief decorative glyph substitution is suitable only where the product permits it. The substitutes must never become body text, copied text, code, or assistive-technology output. |
+| Pixel trail | Consider a local trail only when the established visual language uses pixels; inspect long-answer and target-device cost. |
+| Blur in | Resolve only the new fragment quickly to readable text without repeatedly blurring content already read. |
+| Rise | Move only the new fragment using project timing and distance; avoid whole-answer reflow or displacement of the reading position. |
+
+A rose-curve waiting animation is another optional first-segment idea. It does not specify a formula, shape, color, or implementation, and does not replace an established loader by default. End it when the first content arrives or the request is cancelled or fails; its state follows the actual request.
+
+### Implementation, tuning, and accessibility
+
+- Keep the existing streaming protocol. SSE transports content; `requestAnimationFrame` can schedule presentation; OKLCH and canvas are optional color or drawing choices. These are separate responsibilities, not a required stack. If using rAF, advance from elapsed time rather than a fixed character count per frame. Reconcile the current queue after a background pause instead of replaying a long stale backlog. See [MDN's rAF reference](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame).
+- For a tuning decision, list surface/content type, observed problem, proposed granularity and effect, target display lag, trial duration or intensity, and acceptance evidence. Mark `0.4 s` as adjustable and unknown values as experiments. Present choices first when requested; otherwise continue within the existing implementation authorization. A temporary tuning panel is optional, not a new production setting or dependency.
+- Under `prefers-reduced-motion: reduce`, remove decorative edge, decode, trail, blur, rise, and waiting motion, plus artificial display lag. Show the real text already received immediately and the complete value on completion. Keep truthful waiting, stop, and error feedback while the stream is still active; never wait for an unknown final value or fabricate one.
+- Hide decorative visual splits and intermediate glyphs from assistive technology while keeping a real-text version available to read, select, and copy. Do not hide its actionable links or buttons. Character updates must not cause character-by-character speech. On real completion, submit the complete response once through an already-present polite, atomic live region, and prevent duplicate announcements from an ancestor message log. Announce stopping or failure truthfully rather than as success. Verify the result with the target screen reader and browser. See [MDN's aria-live reference](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-live).
+
+### Copyable task prompt
+
+```text
+Review streaming text on [surface]. List the current problem and suggested
+granularity, reveal, display lag, trial intensity, and acceptance evidence.
+Buffer received content and tune display pace to the backlog; treat 0.4 s only
+as an adjustable display-lag experiment, never a first-character delay.
+Preserve graphemes, code/data structure, real text, selection, copying, and
+reading position. Choose one fitting reveal; a rose-curve first-content wait
+is optional and has no prescribed implementation. Reuse the existing protocol
+and components. On completion, stopping, error, or replacement, settle received
+content truthfully and stop the old queue. Reduced motion removes decorative
+lag and motion. Keep real text and controls accessible; announce completion
+once without duplicate log speech. Trial unknown parameters on the target.
+```
+
+Test slow, bursty, and ordinary streams through completion, stopping, and failure. Received and final displayed text must agree without missing or duplicate text or residual queues. Check Chinese, emoji, code, structured data, history reading, selection/copying, keyboard input, reduced motion, and completion/status announcements. Inspect long content at narrow widths and in supported themes for clarity and rendering cost. These are implementation acceptance conditions, not claims that this guide ran a product.
+
 ## Target-runtime acceptance
 
 - Exercise a real Chinese IME: composition, cancellation, consecutive confirmations, and a deliberate send. When Safari is a supported target, use the real browser and IME rather than synthetic keyboard events.
@@ -33,3 +83,5 @@ Reuse the project's spacing tokens. Keep optical adjustments inside their compon
 ## Source and evidence boundary
 
 The interaction topics were inspired by the public Xiaohongshu note [“Five details for AI interfaces”](https://xhslink.cn/o/893y6m5Vac). This is an independently written engineering synthesis. It includes no source media or code, introduces no dependency, and does not claim that the source product, every browser, or a future implementation has passed these checks.
+
+The streaming-text directions were informed by a supplied poster attributed to 枯白叽设计. The five effect labels, rose-curve waiting idea, and approximate display lag are source suggestions, not measured results. No public implementation or source code was supplied. The lifecycle, content-boundary, and accessibility requirements here are independently written engineering guidance; no poster, source media, or component implementation is redistributed.

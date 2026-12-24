@@ -2,6 +2,8 @@
 
 Use these names to describe a text-animation intent and turn it into a testable brief. Choose motion only when it serves the content; important instructions and errors must remain immediately readable.
 
+For actual incoming AI text or SSE presentation, use [the streaming-text recipe](ai-interface-details.md#streaming-text-reveal), which separates buffering, content granularity, and real completion. The Typewriter rule below assumes the full text is already available; never invent content that has not arrived.
+
 | Pattern | Useful for | Briefing boundary |
 | --- | --- | --- |
 | Typewriter | A short narrative or terminal-style reveal. | Reveal once, allow skipping, preserve complete text, and do not delay urgent content. Segment by complete grapheme clusters rather than UTF-16 code units so combined characters and emoji remain intact. |

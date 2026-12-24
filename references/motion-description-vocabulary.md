@@ -127,6 +127,7 @@ Across all five patterns, the label does not establish the rendering stack or so
 
 ## Route the named effect
 
+- For streamed text, SSE presentation, typewriter-like incoming responses, or Soft edge, Decode, Pixel trail, Blur in, and Rise, use [the AI streaming-text recipe](ai-interface-details.md#streaming-text-reveal) for buffering pace, content-aware granularity, and reveal selection. These labels are visual directions rather than ready-made components; distinguish received streaming content from revealing prewritten text.
 - Use [Scroll-driven Motion](../SKILL.md#build-scroll-driven-motion-as-a-narrative-system) when scroll controls programmable DOM, SVG, canvas, Three.js, camera, material, or shader state.
 - Use [Scroll-driven Video](../SKILL.md#build-scroll-driven-video) when scroll seeks a pre-rendered linear journey whose camera, material, lighting, or semantic deformation is baked into video.
 - Use the stateful-motion and interaction sections in [Frontend Experience](../SKILL.md) for hover, click, pointer, reveal, or reversible object-state behavior.
